@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kurze Werbe-Reels aus Ostfriesland – Leon Janssen</title>
+  <style>
+    :root {
+      --bg: #0f1218;
+      --card: #171c26;
+      --line: #273042;
+      --text: #f3f5f8;
+      --muted: #a6b0c3;
+      --gold: #e6b85c;
+      --gold-dark: #1b1407;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+    header { margin-bottom: 22px; }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 6px 0 10px;
+      font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+      line-height: 1.2;
+    }
+    p.lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 640px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 18px;
+    }
+    .tab {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--gold);
+      color: var(--gold-dark);
+      border-color: var(--gold);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 12px;
+      display: block;
+    }
+    .video-note {
+      margin: 10px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+    ul.ideas {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    ul.ideas li { margin-bottom: 4px; }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 12px 0 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0d1016;
+      color: var(--text);
+      font: inherit;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    button.submit {
+      margin-top: 16px;
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--gold-dark);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hint {
+      margin: 10px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Holtriem · Ostfriesland</div>
+      <h1>Kurze 3D-Werbeclips für deinen Betrieb – ganz ohne Kamera</h1>
+      <p class="lead">Wähle deine Branche, schau dir das 15-Sekunden-Muster an und schick mir in einer Minute eine unverbindliche Anfrage für Instagram, TikTok, Facebook oder YouTube Shorts.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Branche wählen">
+      <button class="tab active" type="button" data-branch="Auto & Werkstatt">Auto &amp; Werkstatt</button>
+      <button class="tab" type="button" data-branch="Ferienwohnung & Küste">Ferienwohnung &amp; Küste</button>
+      <button class="tab" type="button" data-branch="Handwerk & Haus">Handwerk &amp; Haus</button>
+      <button class="tab" type="button" data-branch="Medien & Coaching">Medien &amp; Coaching</button>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <video id="preview" src="demo.mp4" controls playsinline preload="metadata"></video>
+        <p class="video-note">Allgemeines 15-Sekunden-Muster. Am Ende kommen dein Logo, dein Angebot und deine Kontaktdaten rein.</p>
+      </section>
+
+      <section class="card">
+        <h2 id="branchTitle">Auto &amp; Werkstatt</h2>
+        <ul class="ideas" id="branchIdeas"></ul>
+
+        <form id="inquiryForm">
+          <label for="length">Gewünschte Clip-Länge</label>
+          <select id="length" name="length">
+            <option value="15 Sekunden (kompakter Werbeclip)">15 Sekunden (kompakter Werbeclip)</option>
+            <option value="30 Sekunden (Erklär- oder Angebotsclip)">30 Sekunden (Erklär- oder Angebotsclip)</option>
+          </select>
+
+          <label for="company">Betrieb &amp; Name</label>
+          <input id="company" name="company" type="text" required placeholder="z. B. Muster-Werkstatt, Max Mustermann">
+
+          <label for="contact">Telefon oder E-Mail für Rückmeldung</label>
+          <input id="contact" name="contact" type="text" required placeholder="z. B. 04975 ... oder info@betrieb.de">
+
+          <label for="note">Worum soll es gehen? (optional)</label>
+          <textarea id="note" name="note" placeholder="z. B. Wintercheck, Hol- &amp; Bringservice oder Fahrzeug-Vorstellung"></textarea>
+
+          <button class="submit" type="submit">Unverbindlich per E-Mail anfragen</button>
+          <p class="hint">Es öffnet sich direkt dein eigenes E-Mail-Programm mit fertig ausgefüllter Nachricht. Diese Seite speichert keine Daten.</p>
+        </form>
+      </section>
+    </div>
+
+    <footer>
+      <p><strong>Impressum:</strong> Leon Janssen · Esenser Str. 143, 26489 Ochtersum, Deutschland · E-Mail: ljanssen683@gmail.com</p>
+      <p><strong>Datenschutz-Hinweis:</strong> Diese statische Seite nutzt keine Cookies, kein Tracking und kein externes Formular-Backend. Erst beim Klick auf „Unverbindlich per E-Mail anfragen“ öffnet sich dein lokales E-Mail-Programm.</p>
+    </footer>
+  </div>
+
+  <script>
+    const TARGET_EMAIL = "ljanssen683@gmail.com";
+
+    const BRANCHES = {
+      "Auto & Werkstatt": [
+        "Hol- & Bringservice in 15 Sekunden verständlich erklärt",
+        "Saison-Checks (Wohnmobil, Klima, Reifen, Batterie)",
+        "Einzelne Gebrauchtwagen modern fürs Handy in Szene gesetzt"
+      ],
+      "Ferienwohnung & Küste": [
+        "Kurze Nebensaison-Reels für freie Zeiten im Winter und Frühjahr",
+        "Ausstattung, Lage und Besonderheiten auf einen Blick",
+        "Direkt nutzbar auf Instagram, Facebook und WhatsApp-Status"
+      ],
+      "Handwerk & Haus": [
+        "Typische Kundenfragen einfach und ruhig im 3D-Stil erklärt",
+        "Wartungs- und Vorsorge-Tipps, die Vertrauen vor dem Anruf schaffen",
+        "Ohne eigenes Drehen auf der Baustelle"
+      ],
+      "Medien & Coaching": [
+        "Erklär- und Hook-Reels für Instagram, TikTok und YouTube Shorts",
+        "Komplett mit Sprecherstimme, Musik und Schnitt aus einer Hand",
+        "Ideal für regelmäßige Beiträge ohne Kamera-Aufwand"
+      ]
+    };
+
+    let currentBranch = "Auto & Werkstatt";
+    const titleEl = document.getElementById("branchTitle");
+    const ideasEl = document.getElementById("branchIdeas");
+
+    function renderBranch(name) {
+      currentBranch = name;
+      titleEl.textContent = name;
+      ideasEl.innerHTML = "";
+      BRANCHES[name].forEach((text) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        ideasEl.appendChild(li);
+      });
+    }
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderBranch(btn.dataset.branch);
+      });
+    });
+
+    document.getElementById("inquiryForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const length = document.getElementById("length").value;
+      const company = document.getElementById("company").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const note = document.getElementById("note").value.trim();
+
+      const subject = `Anfrage Werbeclip (${currentBranch}) – ${company}`;
+      const body = [
+        "Moin Leon,",
+        "",
+        `Branche: ${currentBranch}`,
+        `Länge: ${length}`,
+        `Betrieb / Name: ${company}`,
+        `Kontakt: ${contact}`,
+        note ? `Idee / Thema: ${note}` : "",
+        "",
+        "Viele Grüße"
+      ].filter(Boolean).join("\n");
+
+      window.location.href = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    renderBranch(currentBranch);
+  </script>
+</body>
+</html>
